@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-$apiUrl = 'https://YOUR-API-DOMAIN.com/api';
+$apiUrl = 'https://gift.classicpb.xyz/api';
 
 $payload = [
     'phone' => '08XXXXXXXX',
