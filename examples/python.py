@@ -1,6 +1,6 @@
 import requests
 
-API_URL = "https://YOUR-API-DOMAIN.com/api"
+API_URL = "https://gift.classicpb.xyz/api"
 
 payload = {
     "phone": "08XXXXXXXX",
