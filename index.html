@@ -13,7 +13,7 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="#"><span class="brand-mark">TM</span><span>ANGPAO <b>API</b><small>DEVELOPER PORTAL</small></span></a>
+  <a class="brand" href="#"><span>ANGPAO <b>API</b><small>DEVELOPER PORTAL</small></span></a>
   <nav><a href="#endpoints">Endpoints</a><a href="#integration">การเชื่อมต่อ</a><a href="#security">Security</a><a class="nav-doc" id="navSwagger" href="#" target="_blank" rel="noreferrer">Swagger UI ↗</a></nav>
 </header>
 
@@ -53,12 +53,6 @@
     </div>
   </section>
 
-  <section class="base-config panel">
-    <div><label>API BASE URL</label><p>ใส่ URL เซิร์ฟเวอร์ API ของคุณ เพื่อสร้างลิงก์เอกสารและตัวอย่างให้ถูกต้อง</p></div>
-    <div class="base-input"><input id="apiBase" type="url" placeholder="https://api.your-domain.com" spellcheck="false"><button id="saveBase">บันทึก URL</button></div>
-    <small id="baseStatus">ค่าเริ่มต้นเป็น URL ตัวอย่าง — กรุณาเปลี่ยนเป็นโดเมน API จริงก่อนเผยแพร่</small>
-  </section>
-
   <section class="section" id="endpoints">
     <div class="section-heading"><div><div class="eyebrow">API REFERENCE</div><h2>Endpoints ทั้งหมด</h2></div><p>รายการด้านล่างอ้างอิงจากโค้ด FastAPI เวอร์ชัน 2.1.0</p></div>
     <div class="endpoint-list">
@@ -67,12 +61,7 @@
       <article class="endpoint featured"><div class="method post">POST</div><div class="endpoint-info"><h3>/api</h3><p>ส่งคำขอรับอั่งเปาด้วย JSON — แนะนำให้ใช้ Endpoint นี้</p></div><span class="tag recommended">Recommended</span></article>
       <article class="endpoint"><div class="method get">GET</div><div class="endpoint-info"><h3>/api/{phone}/{voucher_id}</h3><p>ส่งคำขอรับอั่งเปาผ่าน Path Parameter (ไม่แนะนำสำหรับ Production)</p></div><span class="tag">Legacy style</span></article>
     </div>
-    <div class="docs-links">
-      <a id="swaggerLink" href="#" target="_blank" rel="noreferrer"><span class="doc-icon">↗</span><span><b>Swagger UI</b><small>/docs · ทดลองเรียก API</small></span></a>
-      <a id="redocLink" href="#" target="_blank" rel="noreferrer"><span class="doc-icon">≡</span><span><b>ReDoc</b><small>/redoc · อ่านเอกสาร API</small></span></a>
-      <a id="schemaLink" href="#" target="_blank" rel="noreferrer"><span class="doc-icon">{ }</span><span><b>OpenAPI Schema</b><small>/openapi.json · JSON specification</small></span></a>
-      <a id="healthLink" href="#" target="_blank" rel="noreferrer"><span class="doc-icon">♥</span><span><b>Health Check</b><small>/health · ตรวจสอบสถานะบริการ</small></span></a>
-    </div>
+
   </section>
 
   <section class="section" id="integration">
@@ -86,7 +75,7 @@
       </div>
       <div class="code-content">
         <div class="code-example active" id="code-php"><div class="code-label">PHP · cURL</div><pre><code>&lt;?php
-$apiUrl = 'https://YOUR-API-DOMAIN.com/api';
+$apiUrl = 'https://gift.classicpb.xyz/api';
 
 $payload = [
     'phone' =&gt; '08XXXXXXXX',
@@ -122,7 +111,7 @@ if (($result['success'] ?? false) === true) {
     echo "Error: " . ($result['code'] ?? 'UNKNOWN');
 }
 </code></pre></div>
-        <div class="code-example" id="code-node"><div class="code-label">Node.js 18+ · built-in fetch</div><pre><code>const API_URL = 'https://YOUR-API-DOMAIN.com/api';
+        <div class="code-example" id="code-node"><div class="code-label">Node.js 18+ · built-in fetch</div><pre><code>const API_URL = 'https://gift.classicpb.xyz/api';
 
 async function claimAngpao() {
   const response = await fetch(API_URL, {
@@ -150,7 +139,7 @@ claimAngpao().catch(console.error);
 </code></pre></div>
         <div class="code-example" id="code-python"><div class="code-label">Python · requests</div><pre><code>import requests
 
-API_URL = "https://YOUR-API-DOMAIN.com/api"
+API_URL = "https://gift.classicpb.xyz/api"
 
 payload = {
     "phone": "08XXXXXXXX",
@@ -228,7 +217,7 @@ except requests.RequestException as exc:
     <p class="disclaimer">Unofficial community integration. Not affiliated with or endorsed by TrueMoney. Use only with authorization and in compliance with applicable terms and laws.</p>
   </section>
 </main>
-<footer><a class="brand" href="#"><span class="brand-mark">TM</span><span>ANGPAO <b>API</b><small>DEVELOPER PORTAL</small></span></a><span>API v2.1.0 · Documentation</span></footer>
+<footer><a class="brand" href="#"><span>ANGPAO <b>API</b><small>DEVELOPER PORTAL</small></span></a><span>API v2.1.0 · Documentation</span></footer>
 <script src="assets/app.js"></script>
 </body>
 </html>
