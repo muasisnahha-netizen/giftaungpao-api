@@ -1,4 +1,4 @@
-const API_URL = 'https://YOUR-API-DOMAIN.com/api';
+const API_URL = 'https://gift.classicpb.xyz/api';
 
 async function claimAngpao() {
   const response = await fetch(API_URL, {
