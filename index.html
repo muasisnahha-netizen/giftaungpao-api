@@ -3,34 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="TrueMoney Angpao API — คู่มือใช้งาน API และตัวอย่างการเชื่อมต่อ PHP, Node.js และ Python">
-  <meta name="theme-color" content="#10131d">
-  <title>TrueMoney Angpao API | Developer Portal</title>
+  <meta name="description" content="Angpao API — คู่มือใช้งาน API และตัวอย่างการเชื่อมต่อ PHP, Node.js และ Python">
+  <meta name="theme-color" content="#14171c">
+  <title>Angpao API | Developer Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="#"><span class="brand-mark">TM</span><span>ANGPAO <b>API</b><small>DEVELOPER PORTAL</small></span></a>
+  <a class="brand" href="#"><span class="brand-mark">A</span><span>ANGPAO <b>API</b><small>DEVELOPER PORTAL</small></span></a>
   <nav><a href="#endpoints">Endpoints</a><a href="#integration">การเชื่อมต่อ</a><a href="#security">Security</a><a class="nav-doc" id="navSwagger" href="#" target="_blank" rel="noreferrer">Swagger UI ↗</a></nav>
 </header>
 
 <main>
   <section class="hero">
     <div class="hero-copy">
-      <div class="eyebrow"><span class="pulse"></span> API VERSION 2.1.0</div>
-      <h1>เชื่อมต่อ TrueMoney<br><em>Angpao API</em> ได้ง่ายขึ้น</h1>
-      <p>เอกสารสำหรับนักพัฒนา พร้อม Endpoint, ตัวอย่าง Request/Response และโค้ดเชื่อมต่อสำหรับ PHP, Node.js และ Python</p>
+      <div class="eyebrow">API version 2.1.0</div>
+      <h1>เอกสารเชื่อมต่อ<br><em>Angpao API</em></h1>
+      <p>คู่มือสำหรับนักพัฒนา พร้อม Endpoint, ตัวอย่าง Request/Response และโค้ดเชื่อมต่อสำหรับ PHP, Node.js และ Python</p>
       <div class="hero-actions">
-        <a class="btn primary" href="#integration">เริ่มต้นใช้งาน <span>→</span></a>
+        <a class="btn primary" href="#integration">เริ่มต้นใช้งาน</a>
         <a class="btn ghost" id="heroSwagger" href="#" target="_blank" rel="noreferrer">เปิด Swagger UI ↗</a>
       </div>
       <div class="hero-meta"><span>REST API</span><i></i><span>JSON</span><i></i><span>FastAPI</span></div>
     </div>
     <div class="hero-card">
-      <div class="window-head"><div><i></i><i></i><i></i></div><span>POST /api</span><b>LIVE EXAMPLE</b></div>
+      <div class="window-head"><div><i></i><i></i><i></i></div><span>POST /api</span><b>ตัวอย่าง</b></div>
       <pre><span class="muted">// Request</span>
 <span class="method">POST</span> <span class="path">/api</span>
 
@@ -49,29 +49,29 @@
     <span class="key">"amount"</span>: <span class="string">"100.00"</span>
   }
 }</pre>
-      <div class="response-foot"><span class="success-dot"></span> JSON response · UTF-8</div>
+      <div class="response-foot"><span class="success-dot"></span>JSON response · UTF-8</div>
     </div>
   </section>
 
 
   <section class="section" id="endpoints">
-    <div class="section-heading"><div><div class="eyebrow">API REFERENCE</div><h2>Endpoints ทั้งหมด</h2></div><p>รายการด้านล่างอ้างอิงจากโค้ด FastAPI เวอร์ชัน 2.1.0</p></div>
+    <div class="section-heading"><div><div class="eyebrow">API Reference</div><h2>Endpoints ทั้งหมด</h2></div><p>รายการด้านล่างอ้างอิงจากโค้ด FastAPI เวอร์ชัน 2.1.0</p></div>
     <div class="endpoint-list">
       <article class="endpoint"><div class="method get">GET</div><div class="endpoint-info"><h3>/</h3><p>ข้อมูลพื้นฐานของบริการ</p></div><span class="tag">Public</span></article>
       <article class="endpoint"><div class="method get">GET</div><div class="endpoint-info"><h3>/health</h3><p>ตรวจสอบว่า API process ทำงานอยู่ พร้อมเลขเวอร์ชัน</p></div><span class="tag">Health</span></article>
-      <article class="endpoint featured"><div class="method post">POST</div><div class="endpoint-info"><h3>/api</h3><p>ส่งคำขอรับอั่งเปาด้วย JSON — แนะนำให้ใช้ Endpoint นี้</p></div><span class="tag recommended">Recommended</span></article>
-      <article class="endpoint"><div class="method get">GET</div><div class="endpoint-info"><h3>/api/{phone}/{voucher_id}</h3><p>ส่งคำขอรับอั่งเปาผ่าน Path Parameter (ไม่แนะนำสำหรับ Production)</p></div><span class="tag">Legacy style</span></article>
+      <article class="endpoint featured"><div class="method post">POST</div><div class="endpoint-info"><h3>/api</h3><p>ส่งคำขอรับอั่งเปาด้วย JSON — แนะนำให้ใช้ Endpoint นี้</p></div><span class="tag recommended">แนะนำ</span></article>
+      <article class="endpoint"><div class="method get">GET</div><div class="endpoint-info"><h3>/api/{phone}/{voucher_id}</h3><p>ส่งคำขอรับอั่งเปาผ่าน Path Parameter (ไม่แนะนำสำหรับ Production)</p></div><span class="tag">แบบเดิม</span></article>
     </div>
     <div class="docs-links">
       <a id="swaggerLink" href="#" target="_blank" rel="noreferrer"><span class="doc-icon">↗</span><span><b>Swagger UI</b><small>/docs · ทดลองเรียก API</small></span></a>
       <a id="redocLink" href="#" target="_blank" rel="noreferrer"><span class="doc-icon">≡</span><span><b>ReDoc</b><small>/redoc · อ่านเอกสาร API</small></span></a>
       <a id="schemaLink" href="#" target="_blank" rel="noreferrer"><span class="doc-icon">{ }</span><span><b>OpenAPI Schema</b><small>/openapi.json · JSON specification</small></span></a>
-      <a id="healthLink" href="#" target="_blank" rel="noreferrer"><span class="doc-icon">♥</span><span><b>Health Check</b><small>/health · ตรวจสอบสถานะบริการ</small></span></a>
+      <a id="healthLink" href="#" target="_blank" rel="noreferrer"><span class="doc-icon">+</span><span><b>Health Check</b><small>/health · ตรวจสอบสถานะบริการ</small></span></a>
     </div>
   </section>
 
   <section class="section" id="integration">
-    <div class="section-heading"><div><div class="eyebrow">QUICK INTEGRATION</div><h2>เชื่อมต่อ API ในภาษาที่คุณใช้</h2></div><p>ตัวอย่างทุกภาษาใช้ POST /api และ JSON body เหมือนกัน</p></div>
+    <div class="section-heading"><div><div class="eyebrow">Quick integration</div><h2>เชื่อมต่อ API ในภาษาที่คุณใช้</h2></div><p>ตัวอย่างทุกภาษาใช้ POST /api และ JSON body เหมือนกัน</p></div>
     <div class="code-panel">
       <div class="code-tabs">
         <button class="tab active" data-tab="php">PHP</button>
@@ -117,7 +117,7 @@ if (($result['success'] ?? false) === true) {
     echo "Error: " . ($result['code'] ?? 'UNKNOWN');
 }
 </code></pre></div>
-        <div class="code-example" id="code-node"><div class="code-label">Node.js 18+ · built-in fetch</div><pre><code>const API_URL = 'https://YOUR-API-DOMAIN.com/api';
+        <div class="code-example" id="code-node"><div class="code-label">Node.js 18+ · built-in fetch</div><pre><code>const API_URL = 'https://gift.classicpb.xyz/api';
 
 async function claimAngpao() {
   const response = await fetch(API_URL, {
@@ -168,14 +168,14 @@ except requests.RequestException as exc:
       <div class="code-note"><b>หมายเหตุ:</b> เปลี่ยน URL, เบอร์โทร และ Voucher ID เป็นค่าของคุณจริง ห้ามใส่ข้อมูลจริงลงใน Repository สาธารณะ</div>
     </div>
     <div class="download-row">
-      <a href="examples/php.php" download>↓ PHP example</a>
-      <a href="examples/node.js" download>↓ Node.js example</a>
-      <a href="examples/python.py" download>↓ Python example</a>
+      <a href="examples/php.php" download>ดาวน์โหลด PHP</a>
+      <a href="examples/node.js" download>ดาวน์โหลด Node.js</a>
+      <a href="examples/python.py" download>ดาวน์โหลด Python</a>
     </div>
   </section>
 
   <section class="section" id="responses">
-    <div class="section-heading"><div><div class="eyebrow">RESPONSE FORMAT</div><h2>การอ่านผลลัพธ์</h2></div><p>ตรวจสอบค่า success และ code เพื่อแยกผลลัพธ์</p></div>
+    <div class="section-heading"><div><div class="eyebrow">Response format</div><h2>การอ่านผลลัพธ์</h2></div><p>ตรวจสอบค่า success และ code เพื่อแยกผลลัพธ์</p></div>
     <div class="response-grid">
       <div class="response-card"><div class="card-top"><span class="status-pill ok">200 · SUCCESS</span><span>สำเร็จ</span></div><pre>{
   "success": true,
@@ -213,7 +213,7 @@ except requests.RequestException as exc:
   </section>
 
   <section class="section security-section" id="security">
-    <div class="section-heading"><div><div class="eyebrow">PRODUCTION CHECKLIST</div><h2>ข้อควรระวังด้านความปลอดภัย</h2></div></div>
+    <div class="section-heading"><div><div class="eyebrow">Production checklist</div><h2>ข้อควรระวังด้านความปลอดภัย</h2></div></div>
     <div class="security-grid">
       <div><b>01 / HTTPS</b><p>ให้บริการผ่าน HTTPS และไม่ส่งข้อมูลสำคัญผ่าน HTTP</p></div>
       <div><b>02 / Authentication</b><p>โค้ด API ปัจจุบันยังไม่มี API Key หรือระบบยืนยันตัวตน ควรเพิ่มก่อนเปิดสาธารณะ</p></div>
@@ -223,7 +223,7 @@ except requests.RequestException as exc:
     <p class="disclaimer">Unofficial community integration. Not affiliated with or endorsed by TrueMoney. Use only with authorization and in compliance with applicable terms and laws.</p>
   </section>
 </main>
-<footer><a class="brand" href="#"><span class="brand-mark">TM</span><span>ANGPAO <b>API</b><small>DEVELOPER PORTAL</small></span></a><span>API v2.1.0 · Documentation</span></footer>
+<footer><a class="brand" href="#"><span class="brand-mark">A</span><span>ANGPAO <b>API</b><small>DEVELOPER PORTAL</small></span></a><span>API v2.1.0 · Documentation</span></footer>
 <script src="assets/app.js"></script>
 </body>
 </html>
