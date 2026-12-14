@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TrueMoney Angpao API — คู่มือใช้งาน API และตัวอย่างการเชื่อมต่อ PHP, Node.js และ Python">
+  <meta name="theme-color" content="#10131d">
+  <title>TrueMoney Angpao API | Developer Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">TM</span><span>ANGPAO <b>API</b><small>DEVELOPER PORTAL</small></span></a>
+  <nav><a href="#endpoints">Endpoints</a><a href="#integration">การเชื่อมต่อ</a><a href="#security">Security</a><a class="nav-doc" id="navSwagger" href="#" target="_blank" rel="noreferrer">Swagger UI ↗</a></nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="pulse"></span> API VERSION 2.1.0</div>
+      <h1>เชื่อมต่อ TrueMoney<br><em>Angpao API</em> ได้ง่ายขึ้น</h1>
+      <p>เอกสารสำหรับนักพัฒนา พร้อม Endpoint, ตัวอย่าง Request/Response และโค้ดเชื่อมต่อสำหรับ PHP, Node.js และ Python</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#integration">เริ่มต้นใช้งาน <span>→</span></a>
+        <a class="btn ghost" id="heroSwagger" href="#" target="_blank" rel="noreferrer">เปิด Swagger UI ↗</a>
+      </div>
+      <div class="hero-meta"><span>REST API</span><i></i><span>JSON</span><i></i><span>FastAPI</span></div>
+    </div>
+    <div class="hero-card">
+      <div class="window-head"><div><i></i><i></i><i></i></div><span>POST /api</span><b>LIVE EXAMPLE</b></div>
+      <pre><span class="muted">// Request</span>
+<span class="method">POST</span> <span class="path">/api</span>
+
+{
+  <span class="key">"phone"</span>: <span class="string">"08XXXXXXXX"</span>,
+  <span class="key">"voucher_id"</span>: <span class="string">"VOUCHER_ID"</span>
+}
+
+<span class="muted">// Success response</span>
+{
+  <span class="key">"success"</span>: <span class="bool">true</span>,
+  <span class="key">"status"</span>: <span class="number">200</span>,
+  <span class="key">"code"</span>: <span class="string">"SUCCESS"</span>,
+  <span class="key">"data"</span>: {
+    <span class="key">"name"</span>: <span class="string">"Sender Name"</span>,
+    <span class="key">"amount"</span>: <span class="string">"100.00"</span>
+  }
+}</pre>
+      <div class="response-foot"><span class="success-dot"></span> JSON response · UTF-8</div>
+    </div>
+  </section>
+
+  <section class="base-config panel">
+    <div><label>API BASE URL</label><p>ใส่ URL เซิร์ฟเวอร์ API ของคุณ เพื่อสร้างลิงก์เอกสารและตัวอย่างให้ถูกต้อง</p></div>
+    <div class="base-input"><input id="apiBase" type="url" placeholder="https://api.your-domain.com" spellcheck="false"><button id="saveBase">บันทึก URL</button></div>
+    <small id="baseStatus">ค่าเริ่มต้นเป็น URL ตัวอย่าง — กรุณาเปลี่ยนเป็นโดเมน API จริงก่อนเผยแพร่</small>
+  </section>
+
+  <section class="section" id="endpoints">
+    <div class="section-heading"><div><div class="eyebrow">API REFERENCE</div><h2>Endpoints ทั้งหมด</h2></div><p>รายการด้านล่างอ้างอิงจากโค้ด FastAPI เวอร์ชัน 2.1.0</p></div>
+    <div class="endpoint-list">
+      <article class="endpoint"><div class="method get">GET</div><div class="endpoint-info"><h3>/</h3><p>ข้อมูลพื้นฐานของบริการ</p></div><span class="tag">Public</span></article>
+      <article class="endpoint"><div class="method get">GET</div><div class="endpoint-info"><h3>/health</h3><p>ตรวจสอบว่า API process ทำงานอยู่ พร้อมเลขเวอร์ชัน</p></div><span class="tag">Health</span></article>
+      <article class="endpoint featured"><div class="method post">POST</div><div class="endpoint-info"><h3>/api</h3><p>ส่งคำขอรับอั่งเปาด้วย JSON — แนะนำให้ใช้ Endpoint นี้</p></div><span class="tag recommended">Recommended</span></article>
+      <article class="endpoint"><div class="method get">GET</div><div class="endpoint-info"><h3>/api/{phone}/{voucher_id}</h3><p>ส่งคำขอรับอั่งเปาผ่าน Path Parameter (ไม่แนะนำสำหรับ Production)</p></div><span class="tag">Legacy style</span></article>
+    </div>
+    <div class="docs-links">
+      <a id="swaggerLink" href="#" target="_blank" rel="noreferrer"><span class="doc-icon">↗</span><span><b>Swagger UI</b><small>/docs · ทดลองเรียก API</small></span></a>
+      <a id="redocLink" href="#" target="_blank" rel="noreferrer"><span class="doc-icon">≡</span><span><b>ReDoc</b><small>/redoc · อ่านเอกสาร API</small></span></a>
+      <a id="schemaLink" href="#" target="_blank" rel="noreferrer"><span class="doc-icon">{ }</span><span><b>OpenAPI Schema</b><small>/openapi.json · JSON specification</small></span></a>
+      <a id="healthLink" href="#" target="_blank" rel="noreferrer"><span class="doc-icon">♥</span><span><b>Health Check</b><small>/health · ตรวจสอบสถานะบริการ</small></span></a>
+    </div>
+  </section>
+
+  <section class="section" id="integration">
+    <div class="section-heading"><div><div class="eyebrow">QUICK INTEGRATION</div><h2>เชื่อมต่อ API ในภาษาที่คุณใช้</h2></div><p>ตัวอย่างทุกภาษาใช้ POST /api และ JSON body เหมือนกัน</p></div>
+    <div class="code-panel">
+      <div class="code-tabs">
+        <button class="tab active" data-tab="php">PHP</button>
+        <button class="tab" data-tab="node">Node.js</button>
+        <button class="tab" data-tab="python">Python</button>
+        <span class="code-spacer"></span><button class="copy-btn" id="copyCode">คัดลอกโค้ด</button>
+      </div>
+      <div class="code-content">
+        <div class="code-example active" id="code-php"><div class="code-label">PHP · cURL</div><pre><code>&lt;?php
+$apiUrl = 'https://YOUR-API-DOMAIN.com/api';
+
+$payload = [
+    'phone' =&gt; '08XXXXXXXX',
+    'voucher_id' =&gt; 'YOUR_VOUCHER_ID',
+];
+
+$ch = curl_init($apiUrl);
+curl_setopt_array($ch, [
+    CURLOPT_POST =&gt; true,
+    CURLOPT_POSTFIELDS =&gt; json_encode($payload),
+    CURLOPT_HTTPHEADER =&gt; ['Content-Type: application/json'],
+    CURLOPT_RETURNTRANSFER =&gt; true,
+    CURLOPT_TIMEOUT =&gt; 30,
+]);
+
+$response = curl_exec($ch);
+$httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+$error = curl_error($ch);
+curl_close($ch);
+
+if ($response === false) {
+    throw new RuntimeException("API connection failed: " . $error);
+}
+
+$result = json_decode($response, true);
+if (!is_array($result)) {
+    throw new RuntimeException("Invalid JSON response");
+}
+
+if (($result['success'] ?? false) === true) {
+    echo "Received: " . $result['data']['amount'];
+} else {
+    echo "Error: " . ($result['code'] ?? 'UNKNOWN');
+}
+</code></pre></div>
+        <div class="code-example" id="code-node"><div class="code-label">Node.js 18+ · built-in fetch</div><pre><code>const API_URL = 'https://YOUR-API-DOMAIN.com/api';
+
+async function claimAngpao() {
+  const response = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      phone: '08XXXXXXXX',
+      voucher_id: 'YOUR_VOUCHER_ID'
+    }),
+    signal: AbortSignal.timeout(30000)
+  });
+
+  const result = await response.json();
+
+  if (result.success) {
+    console.log('Received:', result.data.amount);
+  } else {
+    console.error('API error:', result.code, result.message);
+  }
+
+  return result;
+}
+
+claimAngpao().catch(console.error);
+</code></pre></div>
+        <div class="code-example" id="code-python"><div class="code-label">Python · requests</div><pre><code>import requests
+
+API_URL = "https://YOUR-API-DOMAIN.com/api"
+
+payload = {
+    "phone": "08XXXXXXXX",
+    "voucher_id": "YOUR_VOUCHER_ID",
+}
+
+try:
+    response = requests.post(API_URL, json=payload, timeout=30)
+    result = response.json()
+
+    if result.get("success") is True:
+        print("Received:", result["data"]["amount"])
+    else:
+        print("API error:", result.get("code"), result.get("message"))
+
+except requests.RequestException as exc:
+    print("Connection error:", exc)
+</code></pre></div>
+      </div>
+      <div class="code-note"><b>หมายเหตุ:</b> เปลี่ยน URL, เบอร์โทร และ Voucher ID เป็นค่าของคุณจริง ห้ามใส่ข้อมูลจริงลงใน Repository สาธารณะ</div>
+    </div>
+    <div class="download-row">
+      <a href="examples/php.php" download>↓ PHP example</a>
+      <a href="examples/node.js" download>↓ Node.js example</a>
+      <a href="examples/python.py" download>↓ Python example</a>
+    </div>
+  </section>
+
+  <section class="section" id="responses">
+    <div class="section-heading"><div><div class="eyebrow">RESPONSE FORMAT</div><h2>การอ่านผลลัพธ์</h2></div><p>ตรวจสอบค่า success และ code เพื่อแยกผลลัพธ์</p></div>
+    <div class="response-grid">
+      <div class="response-card"><div class="card-top"><span class="status-pill ok">200 · SUCCESS</span><span>สำเร็จ</span></div><pre>{
+  "success": true,
+  "status": 200,
+  "message": "รับเงินสำเร็จ",
+  "code": "SUCCESS",
+  "data": {
+    "name": "Sender Name",
+    "amount": "100.00"
+  }
+}</pre></div>
+      <div class="response-card"><div class="card-top"><span class="status-pill err">400 · ERROR</span><span>ไม่สำเร็จ</span></div><pre>{
+  "success": false,
+  "status": 400,
+  "message": "ลิงค์ซองของขวัญหมดอายุ",
+  "code": "VOUCHER_EXPIRED",
+  "data": null
+}</pre></div>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>HTTP</th><th>Code</th><th>ความหมาย</th></tr></thead><tbody>
+      <tr><td>400</td><td><code>MISSING_PARAMETER</code></td><td>ไม่ได้ส่ง phone หรือ voucher_id</td></tr>
+      <tr><td>400</td><td><code>INVALID_PHONE</code></td><td>เบอร์โทรต้องมี 10 หลักและขึ้นต้นด้วย 0</td></tr>
+      <tr><td>400</td><td><code>INVALID_VOUCHER</code></td><td>Voucher ไม่ถูกต้อง</td></tr>
+      <tr><td>400</td><td><code>VOUCHER_EXPIRED</code></td><td>ซองหมดอายุ</td></tr>
+      <tr><td>400</td><td><code>VOUCHER_ALREADY_USED</code></td><td>ซองถูกใช้แล้วหรือไม่มีเงินเหลือ</td></tr>
+      <tr><td>400</td><td><code>TARGET_USER_REDEEMED</code></td><td>ผู้รับเคยรับซองนี้แล้ว</td></tr>
+      <tr><td>400</td><td><code>SELF_CLAIM_NOT_ALLOWED</code></td><td>ไม่อนุญาตให้รับซองของตัวเองหรือไม่พบผู้ใช้</td></tr>
+      <tr><td>404</td><td><code>VOUCHER_NOT_FOUND</code></td><td>ไม่พบซอง</td></tr>
+      <tr><td>415</td><td><code>UNSUPPORTED_MEDIA_TYPE</code></td><td>Content-Type ไม่ใช่ application/json</td></tr>
+      <tr><td>429</td><td><code>RATE_LIMITED</code></td><td>ส่งคำขอเกิน Rate Limit</td></tr>
+      <tr><td>502</td><td><code>EXTERNAL_SERVER_ERROR</code></td><td>บริการต้นทางขัดข้อง</td></tr>
+      <tr><td>502</td><td><code>CLAIM_OUTCOME_UNKNOWN</code></td><td>ไม่สามารถยืนยันผลจากบริการต้นทางได้</td></tr>
+    </tbody></table></div>
+    <div class="warning"><b>สำคัญ — CLAIM_OUTCOME_UNKNOWN</b><p>เมื่อเกิด Timeout หรือการเชื่อมต่อล้มเหลว คำขออาจถูกประมวลผลที่ระบบต้นทางไปแล้ว ห้าม Retry อัตโนมัติ ให้ตรวจสอบสถานะซองก่อนส่งคำขอใหม่</p></div>
+  </section>
+
+  <section class="section security-section" id="security">
+    <div class="section-heading"><div><div class="eyebrow">PRODUCTION CHECKLIST</div><h2>ข้อควรระวังด้านความปลอดภัย</h2></div></div>
+    <div class="security-grid">
+      <div><b>01 / HTTPS</b><p>ให้บริการผ่าน HTTPS และไม่ส่งข้อมูลสำคัญผ่าน HTTP</p></div>
+      <div><b>02 / Authentication</b><p>โค้ด API ปัจจุบันยังไม่มี API Key หรือระบบยืนยันตัวตน ควรเพิ่มก่อนเปิดสาธารณะ</p></div>
+      <div><b>03 / Rate Limit</b><p>Rate Limit ปัจจุบันเก็บในหน่วยความจำและแยกตาม Process</p></div>
+      <div><b>04 / Sensitive Data</b><p>อย่าเผยแพร่เบอร์โทร ลิงก์ซอง หรือ Request Log ที่มีข้อมูลส่วนบุคคล</p></div>
+    </div>
+    <p class="disclaimer">Unofficial community integration. Not affiliated with or endorsed by TrueMoney. Use only with authorization and in compliance with applicable terms and laws.</p>
+  </section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-mark">TM</span><span>ANGPAO <b>API</b><small>DEVELOPER PORTAL</small></span></a><span>API v2.1.0 · Documentation</span></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
