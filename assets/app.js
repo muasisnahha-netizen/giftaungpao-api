@@ -1,4 +1,4 @@
-const DEFAULT_BASE = "https://YOUR-API-DOMAIN.com";
+const DEFAULT_BASE = "https://gift.classicpb.xyz";
 const input = document.getElementById("apiBase");
 const status = document.getElementById("baseStatus");
 let apiBase = DEFAULT_BASE;
